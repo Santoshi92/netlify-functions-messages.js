@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Belt-and-suspenders: guarantees /api/messages reaches the function even
+# if v2 "config.path" routing isn't active on this site/plan for any
+# reason — the function's default URL (/.netlify/functions/messages)
+# always works, so this just makes sure the clean path does too.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
